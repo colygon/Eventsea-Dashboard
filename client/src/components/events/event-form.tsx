@@ -119,6 +119,7 @@ export default function EventForm({ event, onSuccess, onCancel }: EventFormProps
                   <Input 
                     placeholder="Event venue or online" 
                     {...field}
+                    value={field.value || ''}
                     data-testid="input-event-location"
                   />
                 </FormControl>
@@ -139,6 +140,7 @@ export default function EventForm({ event, onSuccess, onCancel }: EventFormProps
                   placeholder="Describe your event..." 
                   rows={4}
                   {...field}
+                  value={field.value || ''}
                   data-testid="textarea-event-description"
                 />
               </FormControl>
@@ -202,7 +204,8 @@ export default function EventForm({ event, onSuccess, onCancel }: EventFormProps
                     min="1"
                     placeholder="Maximum attendees"
                     {...field}
-                    onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                    value={field.value || ''}
+                    onChange={(e) => field.onChange(parseInt(e.target.value) || null)}
                     data-testid="input-event-capacity"
                   />
                 </FormControl>
@@ -217,7 +220,7 @@ export default function EventForm({ event, onSuccess, onCancel }: EventFormProps
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Status</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <Select onValueChange={field.onChange} defaultValue={field.value || 'draft'}>
                   <FormControl>
                     <SelectTrigger data-testid="select-event-status">
                       <SelectValue placeholder="Select status" />
