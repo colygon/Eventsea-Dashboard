@@ -158,8 +158,8 @@ export default function EventForm({ event, onSuccess, onCancel }: EventFormProps
                   <Input 
                     type="datetime-local" 
                     {...field}
-                    value={field.value ? new Date(field.value).toISOString().slice(0, 16) : ''}
-                    onChange={(e) => field.onChange(new Date(e.target.value))}
+                    value={field.value && !isNaN(new Date(field.value).getTime()) ? new Date(field.value).toISOString().slice(0, 16) : ''}
+                    onChange={(e) => field.onChange(e.target.value ? new Date(e.target.value) : null)}
                     data-testid="input-event-start-date"
                   />
                 </FormControl>
@@ -178,8 +178,8 @@ export default function EventForm({ event, onSuccess, onCancel }: EventFormProps
                   <Input 
                     type="datetime-local" 
                     {...field}
-                    value={field.value ? new Date(field.value).toISOString().slice(0, 16) : ''}
-                    onChange={(e) => field.onChange(new Date(e.target.value))}
+                    value={field.value && !isNaN(new Date(field.value).getTime()) ? new Date(field.value).toISOString().slice(0, 16) : ''}
+                    onChange={(e) => field.onChange(e.target.value ? new Date(e.target.value) : null)}
                     data-testid="input-event-end-date"
                   />
                 </FormControl>
