@@ -1,0 +1,131 @@
+Here’s a detailed prompt you can give to an AI developer agent (like GPT‑4 or a codegen system) to start building out the EventPilot application as a full-stack product. It includes instructions for architecture, features, stack, integrations, and outputs.
+
+⸻
+
+🧠 Prompt: Build EventPilot – Full-Stack AI-Powered Event Platform
+
+You are a senior full-stack developer and product engineer. Build an MVP of EventPilot, an AI-powered white-labeled event planning platform for developer conferences, hackathons, and community summits.
+
+⸻
+
+🔧 Functional Scope (MVP)
+
+Build the following features:
+	1.	Dashboard
+	•	Admin dashboard with login/signup
+	•	Overview of hosted events
+	•	Sidebar: Events, Sponsors, Speakers, Emails, Budget, Run of Show
+	2.	Event Manager
+	•	Create/edit events: title, description, tags, start/end time, location, event image
+	•	Sync events from Luma API (read-only)
+	•	Display RSVPs, waitlist size, ticket types
+	3.	Sponsor CRM
+	•	Add/edit sponsors with tiers (Gold/Silver/Bronze/Custom)
+	•	Upload logo, contact info, deliverables
+	•	Generate sponsorship proposal PDFs using templates
+	•	Send e-signature agreements via DocuSign API
+	•	Track payment status via Stripe API
+	4.	Speaker Management
+	•	Add/edit speakers, assign to sessions
+	•	Upload bios, headshots, slides
+	•	Schedule session times
+	5.	Run of Show Builder
+	•	Timeline view (drag-and-drop or list mode)
+	•	Add sessions, breaks, sponsor shoutouts, etc.
+	•	Export as PDF and Google Calendar integration
+	6.	Email Campaigns
+	•	Compose and send emails using Resend or SendGrid API
+	•	Use AI to generate email subject lines and content based on event tags and past data
+	•	Segment attendees: speakers, sponsors, waitlist, confirmed, no-shows
+	7.	Waitlist & Invite Logic
+	•	Manual and automatic invite system with unique tokens
+	•	Waitlist promotion logic (e.g., priority score, RSVP cutoff time)
+	•	Telegram/Slack webhook notification for status changes
+	8.	Frontend Website (Public)
+	•	Whitelabeled event page with custom domain support
+	•	Display event details, speakers, schedule, sponsor logos
+	•	RSVP button (via Luma embed or API)
+
+⸻
+
+🧱 Stack
+
+Use the following tech stack unless otherwise required:
+	•	Frontend: Next.js + Tailwind CSS + Shadcn UI
+	•	Auth: Clerk.dev
+	•	Backend: Node.js (Express or Next API Routes)
+	•	Database: PostgreSQL (via Prisma ORM)
+	•	Email: Resend API (or SendGrid/Mailgun)
+	•	Payments: Stripe API
+	•	Scheduling: Google Calendar API
+	•	Docs/E-signatures: DocuSign API
+	•	External APIs: Luma API (for fetching events + RSVPs)
+	•	Hosting: Vercel
+
+⸻
+
+🔌 External Integrations
+
+Integrate the following:
+	•	Luma API: fetch events, RSVPs, waitlists
+	•	Stripe API: collect ticket or sponsor payments
+	•	DocuSign API: send and track signature requests
+	•	Resend API: send transactional and marketing emails
+	•	GitHub API (future): fetch open-source project info for hackathons
+	•	Google Calendar API: sync schedules
+	•	Telegram & Slack Webhooks: notify team of waitlist and RSVP activity
+
+⸻
+
+🎨 UI & Pages
+	•	/dashboard – Admin event list
+	•	/event/[id] – Public-facing event page (whitelabeled)
+	•	/event/[id]/admin – Admin view per event
+	•	/event/[id]/sponsors – Sponsor list + proposal generation
+	•	/event/[id]/emails – Compose and send campaigns
+	•	/event/[id]/run-of-show – Timeline builder
+	•	/event/[id]/speakers – Add, assign, schedule
+	•	/login and /signup – Auth via Clerk.dev
+
+⸻
+
+🤖 AI Integration (Optional Phase 2)
+
+Integrate GPT-4 (via OpenAI API) for:
+	•	Email generation based on audience tags
+	•	Auto-creating run of show from event description
+	•	Sponsor proposal personalization
+	•	Segmenting invite list using past behavior
+
+⸻
+
+📦 Output
+	•	✅ Codebase on GitHub
+	•	✅ Deployed demo via Vercel (Next.js + custom domain)
+	•	✅ Luma sync working with real events
+	•	✅ Admin dashboard and public event page
+	•	✅ Sponsor proposal PDF generator
+	•	✅ Waitlist logic + email test flow
+
+⸻
+
+🧪 Phase 1 Goal
+
+Build a working MVP that allows:
+	•	Creating & managing an event
+	•	Displaying it publicly
+	•	Managing speakers and sponsors
+	•	Generating and sending proposals
+	•	Inviting attendees with waitlist logic
+	•	Sending emails
+
+Use mock data where needed. Prioritize core logic and structure. Focus on real-world workflows for PizzaDAO, Frontier Tower, and dev event organizers.
+
+⸻
+
+Let me know if you want this:
+	•	Converted into a GitHub issue list
+	•	Saved as a README.md or product.md file
+	•	Paired with Figma designs or mock UI components
+
+Ready to code?
