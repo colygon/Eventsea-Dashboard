@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { z } from "zod";
 import { 
   insertEventSchema,
   insertSponsorSchema, 
@@ -66,12 +67,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/events", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      console.log("Creating event with data:", JSON.stringify(req.body, null, 2));
       const eventData = insertEventSchema.parse({ ...req.body, organizerId: userId });
+      console.log("Parsed event data:", JSON.stringify(eventData, null, 2));
       const event = await storage.createEvent(eventData);
       res.status(201).json(event);
     } catch (error) {
       console.error("Error creating event:", error);
-      res.status(400).json({ message: "Failed to create event" });
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Validation error", errors: error.errors });
+      } else {
+        res.status(400).json({ message: "Failed to create event" });
+      }
     }
   });
 
