@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Plus, Calendar, MapPin, Users, Settings } from "lucide-react";
+import { Plus, Calendar, MapPin, Users, Settings, Edit } from "lucide-react";
 import { Link } from "wouter";
 import EventForm from "@/components/events/event-form";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -13,6 +13,7 @@ import type { Event } from "@shared/schema";
 
 export default function Events() {
   const [showEventForm, setShowEventForm] = useState(false);
+  const [editingEvent, setEditingEvent] = useState<Event | null>(null);
 
   const { data: events, isLoading } = useQuery<Event[]>({
     queryKey: ["/api/events"],
@@ -79,6 +80,22 @@ export default function Events() {
             />
           </DialogContent>
         </Dialog>
+
+        {/* Edit Event Dialog */}
+        <Dialog open={!!editingEvent} onOpenChange={() => setEditingEvent(null)}>
+          <DialogContent className="sm:max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Edit Event</DialogTitle>
+            </DialogHeader>
+            {editingEvent && (
+              <EventForm 
+                event={editingEvent}
+                onSuccess={() => setEditingEvent(null)}
+                onCancel={() => setEditingEvent(null)}
+              />
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
 
       {/* Events Grid */}
@@ -91,11 +108,21 @@ export default function Events() {
                   <CardTitle className="text-lg" data-testid={`text-event-title-${event.id}`}>
                     {event.title}
                   </CardTitle>
-                  <Link href={`/events/${event.id}`}>
-                    <Button variant="ghost" size="sm" data-testid={`button-manage-event-${event.id}`}>
-                      <Settings className="w-4 h-4" />
+                  <div className="flex gap-1">
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={() => setEditingEvent(event)}
+                      data-testid={`button-edit-event-${event.id}`}
+                    >
+                      <Edit className="w-4 h-4" />
                     </Button>
-                  </Link>
+                    <Link href={`/events/${event.id}`}>
+                      <Button variant="ghost" size="sm" data-testid={`button-manage-event-${event.id}`}>
+                        <Settings className="w-4 h-4" />
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
                 <Badge className={getStatusBadge(event.status || 'draft')}>
                   {event.status}
